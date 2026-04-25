@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ManageIt — IMS</title>
+
+  <!-- External library -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.3.0/dist/chart.umd.min.js"></script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════
+     AUTH SCREEN
+════════════════════════════════════════════════════════════ -->
+<div id="auth-screen">
+
+  <!-- floating theme toggle on auth screen -->
+  <button class="theme-toggle" id="auth-theme-btn" onclick="toggleTheme()" title="Toggle theme" style="position:fixed;top:1.25rem;right:1.25rem;z-index:100"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;display:inline-block;vertical-align:middle" ><path d="M12 7.5A5 5 0 116.5 2a4 4 0 005.5 5.5z"/></svg></button>
+
+  <div class="auth-layout">
+
+    <!-- LEFT PANEL — branding -->
+    <div class="auth-brand">
+      <div class="auth-brand-inner">
+        <div class="auth-logo">
+          <div class="auth-logo-mark">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+              <rect x="2" y="2" width="10" height="10" rx="2" fill="#378ADD"/>
+              <rect x="16" y="2" width="10" height="10" rx="2" fill="#1D9E75" opacity="0.8"/>
+              <rect x="2" y="16" width="10" height="10" rx="2" fill="#1D9E75" opacity="0.6"/>
+              <rect x="16" y="16" width="10" height="10" rx="2" fill="#378ADD" opacity="0.5"/>
+            </svg>
+          </div>
+          <span class="auth-logo-text">ManageIt</span>
+        </div>
+
+        <div class="auth-brand-headline">
+          Stock operations,<br><em>finally centralized.</em>
+        </div>
+        <p class="auth-brand-sub">Replace manual registers and scattered spreadsheets with a real-time, role-based inventory management system.</p>
+
+        <div class="auth-features">
+          <div class="auth-feat"><span class="auth-feat-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;display:inline-block;vertical-align:middle" ><path d="M7 1L1 4l6 3 6-3-6-3z"/><path d="M1 10l6 3 6-3"/><path d="M1 7l6 3 6-3"/></svg></span><span>Real-time stock tracking across all warehouses</span></div>
+          <div class="auth-feat"><span class="auth-feat-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;display:inline-block;vertical-align:middle" ><path d="M2 4h10M9 1l3 3-3 3"/><path d="M12 10H2M5 7l-3 3 3 3"/></svg></span><span>Receipts, deliveries & internal transfers</span></div>
+          <div class="auth-feat"><span class="auth-feat-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;display:inline-block;vertical-align:middle" ><path d="M7 1L1 13h12L7 1z"/><path d="M7 6v3"/><circle cx="7" cy="11" r=".5" fill="currentColor"/></svg></span><span>Smart low-stock alerts & reorder rules</span></div>
+          <div class="auth-feat"><span class="auth-feat-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;display:inline-block;vertical-align:middle" ><rect x="2" y="2" width="4" height="4" rx=".5"/><rect x="8" y="2" width="4" height="4" rx=".5"/><rect x="2" y="8" width="4" height="4" rx=".5"/><rect x="8" y="8" width="4" height="4" rx=".5"/></svg></span><span>Live dashboard with movement analytics</span></div>
+        </div>
+
+        <div class="auth-stat-row">
+          <div class="auth-stat"><div class="auth-stat-n">142</div><div class="auth-stat-l">Products tracked</div></div>
+          <div class="auth-stat-div"></div>
+          <div class="auth-stat"><div class="auth-stat-n">3</div><div class="auth-stat-l">Warehouses</div></div>
+          <div class="auth-stat-div"></div>
+          <div class="auth-stat"><div class="auth-stat-n">99.2%</div><div class="auth-stat-l">Accuracy</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL — forms -->
+    <div class="auth-form-panel">
+      <div class="auth-card">
+
+        <!-- ── LOGIN VIEW ── -->
+        <div id="view-login" class="auth-view active">
+          <div class="auth-card-logo">
+            <div class="auth-logo-mark" style="width:36px;height:36px">
+              <svg width="20" height="20" viewBox="0 0 28 28" fill="none">
+                <rect x="2" y="2" width="10" height="10" rx="2" fill="#378ADD"/>
+                <rect x="16" y="2" width="10" height="10" rx="2" fill="#1D9E75" opacity="0.8"/>
+                <rect x="2" y="16" width="10" height="10" rx="2" fill="#1D9E75" opacity="0.6"/>
+                <rect x="16" y="16" width="10" height="10" rx="2" fill="#378ADD" opacity="0.5"/>
+              </svg>
+            </div>
+          </div>
+          <h2 class="auth-title">Welcome back</h2>
+          <p class="auth-desc">Sign in to your ManageIt workspace</p>
+
+          <div class="auth-form">
+            <div class="auth-field">
+              <label class="auth-label">Email address</label>
+              <input type="email" id="login-email" class="auth-input" placeholder="you@company.com" autocomplete="email"/>
+              <span class="field-err" id="login-email-err"></span>
+            </div>
+            <div class="auth-field">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <label class="auth-label">Password</label>
+                <button class="auth-link-btn" onclick="showView('view-forgot-email')">Forgot password?</button>
+              </div>
+              <div class="auth-input-wrap">
+                <input type="password" id="login-password" class="auth-input" placeholder="••••••••" autocomplete="current-password"/>
+                <button class="eye-btn" onclick="toggleEye('login-password',this)" tabindex="-1"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;display:inline-block;vertical-align:middle" ><path d="M1 7s2.5-5 6-5 6 5 6 5-2.5 5-6 5-6-5-6-5z"/><circle cx="7" cy="7" r="2"/></svg></button>
+              </div>
+              <span class="field-err" id="login-pw-err"></span>
+            </div>
+            <button class="auth-btn-primary" onclick="doLogin()" id="login-btn">
+              <span id="login-btn-text">Sign in</span>
+              <span id="login-btn-spinner" class="btn-spinner" style="display:none"></span>
+            </button>
+          </div>
+
+          <div class="auth-divider"><span>or</span></div>
+          <p class="auth-switch">Don't have an account? <button class="auth-link-btn" onclick="showView('view-signup')">Create one</button></p>
+        </div>
+
+        <!-- ── SIGN UP VIEW ── -->
+        <div id="view-signup" class="auth-view">
+          <div class="auth-card-logo">
+            <div class="auth-logo-mark" style="width:36px;height:36px">
+              <svg width="20" height="20" viewBox="0 0 28 28" fill="none">
+                <rect x="2" y="2" width="10" height="10" rx="2" fill="#378ADD"/>
+                <rect x="16" y="2" width="10" height="10" rx="2" fill="#1D9E75" opacity="0.8"/>
+                <rect x="2" y="16" width="10" height="10" rx="2" fill="#1D9E75" opacity="0.6"/>
+                <rect x="16" y="16" width="10" height="10" rx="2" fill="#378ADD" opacity="0.5"/>
+              </svg>
+            </div>
+          </div>
+          <h2 class="auth-title">Create account</h2>
+          <p class="auth-desc">Set up your ManageIt workspace</p>
+
+          <div class="auth-form">
+            <div class="auth-field">
+              <label class="auth-label">Full name</label>
+              <input type="text" id="signup-name" class="auth-input" placeholder="Alex Johnson" autocomplete="name"/>
+              <span class="field-err" id="signup-name-err"></span>
+            </div>
+            <div class="auth-field">
+              <label class="auth-label">Email address</label>
+              <input type="email" id="signup-email" class="auth-input" placeholder="you@company.com" autocomplete="email"/>
+              <span class="field-err" id="signup-email-err"></span>
+            </div>
+            <div class="auth-field">
+              <label class="auth-label">Password</label>
+              <div class="auth-input-wrap">
+                <input type="password" id="signup-password" class="auth-input" placeholder="Min. 8 characters" autocomplete="new-password" oninput="checkPwStrength(this.value)"/>
+                <button class="eye-btn" onclick="toggleEye('signup-password',this)" tabindex="-1"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;display:inline-block;vertical-align:middle" ><path d="M1 7s2.5-5 6-5 6 5 6 5-2.5 5-6 5-6-5-6-5z"/><circle cx="7" cy="7" r="2"/></svg></button>
+              </div>
+              <div class="pw-strength-bar"><div class="pw-strength-fill" id="pw-strength-fill"></div></div>
+              <span class="pw-strength-label" id="pw-strength-label"></span>
+              <span class="field-err" id="signup-pw-err"></span>
+            </div>
+            <div class="auth-field">
+              <label class="auth-label">Confirm password</label>
+              <div class="auth-input-wrap">
+                <input type="password" id="signup-confirm" class="auth-input" placeholder="Repeat password" autocomplete="new-password"/>
+                <button class="eye-btn" onclick="toggleEye('signup-confirm',this)" tabindex="-1"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;display:inline-block;vertical-align:middle" ><path d="M1 7s2.5-5 6-5 6 5 6 5-2.5 5-6 5-6-5-6-5z"/><circle cx="7" cy="7" r="2"/></svg></button>
+              </div>
+              <span class="field-err" id="signup-confirm-err"></span>
+            </div>
+            <div class="auth-role-row">
+              <span class="auth-label">Role</span>
+              <div class="role-chips">
+                <button class="role-chip active" id="role-manager" onclick="selectRole('manager')">Inventory Manager</button>
+                <button class="role-chip" id="role-staff" onclick="selectRole('staff')">Warehouse Staff</button>
+              </div>
+            </div>
+            <button class="auth-btn-primary" onclick="doSignup()" id="signup-btn">
+              <span id="signup-btn-text">Create account</span>
+              <span id="signup-btn-spinner" class="btn-spinner" style="display:none"></span>
+            </button>
+          </div>
+
+          <p class="auth-switch">Already have an account? <button class="auth-link-btn" onclick="showView('view-login')">Sign in</button></p>
+        </div>
+
+        <!-- ── SIGNUP — VERIFY EMAIL OTP ── -->
+        <div id="view-signup-otp" class="auth-view">
+          <button class="auth-back-btn" onclick="showView('view-signup')">← Back</button>
+          <h2 class="auth-title">Verify your email</h2>
+          <p class="auth-desc">We sent a 6-digit code to <strong id="signup-otp-email" style="color:var(--color-text-primary)"></strong><br><span style="font-size:11px;color:var(--color-text-tertiary)">(Check the toast notification — demo mode)</span></p>
+
+          <div class="otp-boxes" style="margin:1.5rem 0 0.5rem">
+            <input class="otp-box" maxlength="1" type="text" inputmode="numeric" id="sotp0" oninput="signupOtpInput(this,0)"/>
+            <input class="otp-box" maxlength="1" type="text" inputmode="numeric" id="sotp1" oninput="signupOtpInput(this,1)"/>
+            <input class="otp-box" maxlength="1" type="text" inputmode="numeric" id="sotp2" oninput="signupOtpInput(this,2)"/>
+            <input class="otp-box" maxlength="1" type="text" inputmode="numeric" id="sotp3" oninput="signupOtpInput(this,3)"/>
+            <input class="otp-box" maxlength="1" type="text" inputmode="numeric" id="sotp4" oninput="signupOtpInput(this,4)"/>
+            <input class="otp-box" maxlength="1" type="text" inputmode="numeric" id="sotp5" oninput="signupOtpInput(this,5)"/>
+          </div>
+          <span class="field-err" id="signup-otp-err" style="text-align:center;display:block;margin-bottom:0.5rem"></span>
+
+          <div class="otp-resend">Didn't receive it? <button class="auth-link-btn" id="signup-resend-btn" onclick="doSignupResendOTP()">Resend code</button>
+            <span id="signup-resend-timer" style="font-size:12px;color:var(--color-text-tertiary)"></span>
+          </div>
+
+          <button class="auth-btn-primary" onclick="doVerifySignupOTP()" id="signup-otp-btn" style="margin-top:0.75rem">
+            <span id="signup-otp-btn-text">Verify &amp; Create Account</span>
+            <span id="signup-otp-btn-spinner" class="btn-spinner" style="display:none"></span>
+          </button>
+        </div>
+
+        <!-- ── FORGOT — ENTER EMAIL ── -->
+        <div id="view-forgot-email" class="auth-view">
+          <button class="auth-back-btn" onclick="showView('view-login')">← Back to sign in</button>
+          <h2 class="auth-title">Reset password</h2>
+          <p class="auth-desc">Enter your email and we'll send a one-time code.</p>
+          <div class="auth-form">
+            <div class="auth-field">
+              <label class="auth-label">Email address</label>
+              <input type="email" id="forgot-email" class="auth-input" placeholder="you@company.com"/>
+              <span class="field-err" id="forgot-email-err"></span>
+            </div>
+            <button class="auth-btn-primary" onclick="doSendOTP()" id="otp-send-btn">
+              <span id="otp-send-text">Send OTP</span>
+              <span id="otp-send-spinner" class="btn-spinner" style="display:none"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ── FORGOT — ENTER OTP ── -->
+        <div id="view-forgot-otp" class="auth-view">
+          <button class="auth-back-btn" onclick="showView('view-forgot-email')">← Back</button>
+          <h2 class="auth-title">Enter OTP</h2>
+          <p class="auth-desc">We sent a 6-digit code to <strong id="otp-email-display" style="color:var(--color-text-primary)"></strong></p>
+
+          <div class="otp-boxes">
+            <input class="otp-box" maxlength="1" type="text" inputmode="numeric" id="otp0" oninput="otpInput(this,0)"/>
+            <input class="otp-box" maxlength="1" type="text" inputmode="numeric" id="otp1" oninput="otpInput(this,1)"/>
+            <input class="otp-box" maxlength="1" type="text" inputmode="numeric" id="otp2" oninput="otpInput(this,2)"/>
+            <input class="otp-box" maxlength="1" type="text" inputmode="numeric" id="otp3" oninput="otpInput(this,3)"/>
+            <input class="otp-box" maxlength="1" type="text" inputmode="numeric" id="otp4" oninput="otpInput(this,4)"/>
+            <input class="otp-box" maxlength="1" type="text" inputmode="numeric" id="otp5" oninput="otpInput(this,5)"/>
+          </div>
+          <span class="field-err" id="otp-err" style="text-align:center;display:block"></span>
+
+          <div class="otp-resend">Didn't receive it? <button class="auth-link-btn" id="resend-btn" onclick="doResendOTP()">Resend code</button>
+            <span id="resend-timer" style="font-size:12px;color:var(--color-text-tertiary)"></span>
+          </div>
+
+          <button class="auth-btn-primary" onclick="doVerifyOTP()" id="otp-verify-btn">
+            <span id="otp-verify-text">Verify OTP</span>
+            <span id="otp-verify-spinner" class="btn-spinner" style="display:none"></span>
+          </button>
+        </div>
+
+        <!-- ── FORGOT — NEW PASSWORD ── -->
+        <div id="view-forgot-newpw" class="auth-view">
+          <h2 class="auth-title">New password</h2>
+          <p class="auth-desc">Choose a strong new password for your account.</p>
+          <div class="auth-form">
+            <div class="auth-field">
+              <label class="auth-label">New password</label>
+              <div class="auth-input-wrap">
+                <input type="password" id="newpw-1" class="auth-input" placeholder="Min. 8 characters" oninput="checkPwStrength2(this.value)"/>
+                <button class="eye-btn" onclick="toggleEye('newpw-1',this)" tabindex="-1"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;display:inline-block;vertical-align:middle" ><path d="M1 7s2.5-5 6-5 6 5 6 5-2.5 5-6 5-6-5-6-5z"/><circle cx="7" cy="7" r="2"/></svg></button>
+              </div>
+              <div class="pw-strength-bar"><div class="pw-strength-fill" id="pw-strength-fill2"></div></div>
+              <span class="pw-strength-label" id="pw-strength-label2"></span>
+            </div>
+            <div class="auth-field">
+              <label class="auth-label">Confirm new password</label>
+              <div class="auth-input-wrap">
+                <input type="password" id="newpw-2" class="auth-input" placeholder="Repeat new password"/>
+                <button class="eye-btn" onclick="toggleEye('newpw-2',this)" tabindex="-1"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;display:inline-block;vertical-align:middle" ><path d="M1 7s2.5-5 6-5 6 5 6 5-2.5 5-6 5-6-5-6-5z"/><circle cx="7" cy="7" r="2"/></svg></button>
+              </div>
+              <span class="field-err" id="newpw-err"></span>
+            </div>
+            <button class="auth-btn-primary" onclick="doResetPassword()">
+              <span>Set new password</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ── SUCCESS ── -->
+        <div id="view-success" class="auth-view">
+          <div class="auth-success-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 7"/></svg></div>
+          <h2 class="auth-title" id="success-title">Account created!</h2>
+          <p class="auth-desc" id="success-desc">Your workspace is ready. Sign in to get started.</p>
+          <button class="auth-btn-primary" onclick="showView('view-login')" style="margin-top:1.5rem">Go to sign in</button>
+        </div>
+
+      </div><!-- /.auth-card -->
+    </div><!-- /.auth-form-panel -->
+
+  </div><!-- /.auth-layout -->
+</div><!-- /#auth-screen -->
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     DASHBOARD SCREEN (hidden until auth)
+════════════════════════════════════════════════════════════ -->
+
+<!-- ═══════════════════════════════════════════════════════════
+     APP SHELL (shown after auth)
+════════════════════════════════════════════════════════════ -->
+<div id="app-shell">
+<div class="app-layout">
+
+<!-- ── SIDEBAR ──────────────────────────────────── -->
+<aside class="sidebar">
+  <div class="sb-logo">
+    <div class="sb-logo-mark">
+      <svg width="18" height="18" viewBox="0 0 28 28" fill="none">
+        <rect x="2" y="2" width="10" height="10" rx="2" fill="#378ADD"/>
+        <rect x="16" y="2" width="10" height="10" rx="2" fill="#1D9E75" opacity="0.8"/>
+        <rect x="2" y="16" width="10" height="10" rx="2" fill="#1D9E75" opacity="0.6"/>
+        <rect x="16" y="16" width="10" height="10" rx="2" fill="#378ADD" opacity="0.5"/>
+      </svg>
+    </div>
+    <span class="sb-logo-text">ManageIt</span>
+  </div>
+  <nav class="sb-nav">
+    <button class="sb-link active" data-page="dashboard" onclick="navTo('dashboard')"><span class="sb-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;display:inline-block;vertical-align:middle" ><rect x="2" y="2" width="4" height="4" rx=".5"/><rect x="8" y="2" width="4" height="4" rx=".5"/><rect x="2" y="8" width="4" height="4" rx=".5"/><rect x="8" y="8" width="4" height="4" rx=".5"/></svg></span>Dashboard</button>
+    <button class="sb-link" data-page="products" onclick="navTo('products')"><span class="sb-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;display:inline-block;vertical-align:middle" ><path d="M7 1L1 4l6 3 6-3-6-3z"/><path d="M1 10l6 3 6-3"/><path d="M1 7l6 3 6-3"/></svg></span>Products</button>
+    <div class="sb-section">Operations</div>
+    <button class="sb-link" data-page="receipts" onclick="navTo('receipts')"><span class="sb-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;display:inline-block;vertical-align:middle" ><path d="M12 14H2V1h7l3 3v10z"/><path d="M9 1v3h3"/><path d="M4 7h6M4 10h4"/></svg></span>Receipts<span class="sb-badge blue" id="sb-rec-badge"></span></button>
+    <button class="sb-link" data-page="deliveries" onclick="navTo('deliveries')"><span class="sb-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;display:inline-block;vertical-align:middle" ><path d="M12 14H2V1h7l3 3v10z"/><path d="M9 1v3h3"/><path d="M7 6v5M4.5 8.5L7 11l2.5-2.5"/></svg></span>Deliveries<span class="sb-badge amber" id="sb-del-badge"></span></button>
+    <button class="sb-link" data-page="adjustments" onclick="navTo('adjustments')"><span class="sb-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;display:inline-block;vertical-align:middle" ><path d="M4 1v4M4 9v4M10 1v2M10 7v6M1 5h6M7 3h6"/></svg></span>Adjustments</button>
+    <button class="sb-link" data-page="history" onclick="navTo('history')"><span class="sb-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;display:inline-block;vertical-align:middle" ><path d="M12 7A5 5 0 1 1 7 2"/><path d="M7 4v3l2 2"/><path d="M12 2v3h-3"/></svg></span>Move History</button>
+    <div class="sb-section">Settings</div>
+    <button class="sb-link" data-page="warehouses" onclick="navTo('warehouses')"><span class="sb-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;display:inline-block;vertical-align:middle" ><path d="M1 13V5l6-4 6 4v8H1z"/><path d="M5 13V9h4v4"/></svg></span>Warehouses</button>
+    <button class="sb-link" data-page="profile" onclick="navTo('profile')"><span class="sb-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;display:inline-block;vertical-align:middle" ><circle cx="7" cy="4.5" r="2.5"/><path d="M1.5 13c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/></svg></span>My Profile</button>
+  </nav>
+  <div class="sb-profile" onclick="navTo('profile')">
+    <div class="sb-avatar" id="sb-avatar">A</div>
+    <div class="sb-profile-info">
+      <div class="sb-profile-name" id="sb-name">User</div>
+      <div class="sb-profile-role" id="sb-role">Manager</div>
+    </div>
+    <button class="sb-logout" onclick="event.stopPropagation();doLogout()" title="Logout"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;display:inline-block;vertical-align:middle" ><path d="M9 2H3a1 1 0 00-1 1v8a1 1 0 001 1h6"/><path d="M10 9l3-3-3-3"/><path d="M7 7h6"/></svg></button>
+  </div>
+</aside>
+
+<!-- ── MAIN AREA ────────────────────────────────── -->
+<div class="main-area">
+  <header class="main-header">
+    <div style="display:flex;align-items:center;gap:10px">
+      <span class="page-title-h" id="page-title-h">Dashboard</span>
+    </div>
+    <div class="main-header-right" id="hdr-right">
+      <!-- period tabs (dashboard only) -->
+      <div class="period-tabs" id="hdr-period">
+        <button class="ptab active" onclick="setPeriod(this,'7d')">7d</button>
+        <button class="ptab" onclick="setPeriod(this,'30d')">30d</button>
+        <button class="ptab" onclick="setPeriod(this,'90d')">90d</button>
+        <button class="ptab" onclick="setPeriod(this,'1y')">1y</button>
+      </div>
+      <select id="hdr-wh" style="font-size:12px;padding:0.3rem 0.6rem;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-primary);font-family:var(--font-sans)" onchange="setWH(this.value)">
+        <option value="all">All warehouses</option>
+        <option value="main">Main warehouse</option>
+        <option value="production">Production floor</option>
+        <option value="cold">Cold storage</option>
+      </select>
+      <button class="btn-outline" id="hdr-export" onclick="doExport()"><span style="display:inline-flex;align-items:center;gap:5px"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;display:inline-block;vertical-align:middle" ><path d="M7 4v7M4 8l3 3 3-3"/><path d="M1 11v1a1 1 0 001 1h10a1 1 0 001-1v-1"/></svg> Export</span></button>
+      <button class="btn-outline" id="hdr-import" onclick="openImport()" style="display:none"><span style="display:inline-flex;align-items:center;gap:5px"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;display:inline-block;vertical-align:middle" ><path d="M7 10V3M4 6l3-3 3 3"/><path d="M1 11v1a1 1 0 001 1h10a1 1 0 001-1v-1"/></svg> Import</span></button>
+      <button class="btn-primary" id="hdr-new-btn" onclick="openNewForm()">+ New receipt</button>
+      <button class="theme-toggle" id="theme-toggle-btn" onclick="toggleTheme()" title="Toggle light/dark mode"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;display:inline-block;vertical-align:middle" ><path d="M12 7.5A5 5 0 116.5 2a4 4 0 005.5 5.5z"/></svg></button>
+    </div>
+  </header>
+
+  <main class="main-content" id="main-content">
+
+    <!-- ══════ DASHBOARD PAGE ══════ -->
+    <div id="page-dashboard" class="page active">
+      <div class="dash" style="padding:1.25rem">
+        <div class="kpi-row">
+          <div class="kpi selected" id="kpi-0" onclick="selectKPI(0)">
+            <div class="kpi-label"><span class="kpi-dot" style="background:#378ADD"></span>Total products</div>
+            <div class="kpi-value" id="kv-0">—</div>
+            <div class="kpi-change neutral"><span id="kc-0">loading…</span></div>
+            <div class="sparkline-row" id="ks-0"></div>
+          </div>
+          <div class="kpi" id="kpi-1" onclick="selectKPI(1)">
+            <div class="kpi-label"><span class="kpi-dot" style="background:#854F0B"></span>Low stock</div>
+            <div class="kpi-value" id="kv-1" style="color:#f0b85c">—</div>
+            <div class="kpi-change down"><span class="arrow-down"></span><span id="kc-1">below reorder level</span></div>
+            <div class="sparkline-row" id="ks-1"></div>
+          </div>
+          <div class="kpi" id="kpi-2" onclick="selectKPI(2)">
+            <div class="kpi-label"><span class="kpi-dot" style="background:#A32D2D"></span>Out of stock</div>
+            <div class="kpi-value" id="kv-2" style="color:#ff7070">—</div>
+            <div class="kpi-change down"><span class="arrow-down"></span><span id="kc-2">zero units</span></div>
+            <div class="sparkline-row" id="ks-2"></div>
+          </div>
+          <div class="kpi" id="kpi-3" onclick="selectKPI(3)">
+            <div class="kpi-label"><span class="kpi-dot" style="background:#1D9E75"></span>Pending receipts</div>
+            <div class="kpi-value" id="kv-3">—</div>
+            <div class="kpi-change neutral"><span id="kc-3">not yet validated</span></div>
+            <div class="sparkline-row" id="ks-3"></div>
+          </div>
+          <div class="kpi" id="kpi-4" onclick="selectKPI(4)">
+            <div class="kpi-label"><span class="kpi-dot" style="background:#6158AB"></span>Pending deliveries</div>
+            <div class="kpi-value" id="kv-4">—</div>
+            <div class="kpi-change neutral"><span id="kc-4">not yet shipped</span></div>
+            <div class="sparkline-row" id="ks-4"></div>
+          </div>
+        </div>
+
+        <div class="mid-row">
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">Stock movement trend — <span style="font-weight:400;font-size:13px;color:var(--color-text-secondary)" id="trend-period">7d</span></div>
+              <div style="display:flex;gap:6px">
+                <button class="filter-chip on" id="fc-receipts" onclick="toggleSeries('receipts')">Receipts</button>
+                <button class="filter-chip on" id="fc-deliveries" onclick="toggleSeries('deliveries')">Deliveries</button>
+                <button class="filter-chip on" id="fc-internal" onclick="toggleSeries('internal')">Internal</button>
+                <button class="filter-chip on" id="fc-adjustments" onclick="toggleSeries('adjustments')">Adjustments</button>
+              </div>
+            </div>
+            <div class="card-body chart-container"><canvas id="trendChart"></canvas></div>
+            <div style="border-top:0.5px solid var(--color-border-tertiary);padding:1rem 1.1rem;display:flex;flex-direction:column;gap:1rem">
+              <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">
+                <div style="background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:0.7rem 0.9rem">
+                  <div style="font-size:10px;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:0.06em;font-weight:500">Total Receipts</div>
+                  <div style="font-size:20px;font-weight:600;color:#378ADD" id="ins-rec">—</div>
+                  <div style="font-size:10px;color:var(--color-text-secondary)" id="ins-rec-sub">units in</div>
+                </div>
+                <div style="background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:0.7rem 0.9rem">
+                  <div style="font-size:10px;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:0.06em;font-weight:500">Total Deliveries</div>
+                  <div style="font-size:20px;font-weight:600;color:#D85A30" id="ins-del">—</div>
+                  <div style="font-size:10px;color:var(--color-text-secondary)" id="ins-del-sub">units out</div>
+                </div>
+                <div style="background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:0.7rem 0.9rem">
+                  <div style="font-size:10px;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:0.06em;font-weight:500">Net Stock Flow</div>
+                  <div style="font-size:20px;font-weight:600" id="ins-net">—</div>
+                  <div style="font-size:10px;color:var(--color-text-secondary)">net change</div>
+                </div>
+                <div style="background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:0.7rem 0.9rem">
+                  <div style="font-size:10px;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:0.06em;font-weight:500">Fill Rate</div>
+                  <div style="font-size:20px;font-weight:600;color:#1D9E75" id="ins-fill">—</div>
+                  <div style="font-size:10px;color:var(--color-text-secondary)">receipts vs demand</div>
+                </div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+                <div style="background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:0.7rem 0.9rem;display:flex;gap:10px;align-items:flex-start">
+                  <div style="width:28px;height:28px;border-radius:6px;background:#0f2840;display:flex;align-items:center;justify-content:center;flex-shrink:0"><span style="display:flex;align-items:center;justify-content:center"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;display:inline-block;vertical-align:middle" ><path d="M1 11l4-4 3 3 5-6"/><path d="M9 4h4v4"/></svg></span></div>
+                  <div><div style="font-size:11px;font-weight:600;color:var(--color-text-primary);margin-bottom:2px">Peak Activity</div><div style="font-size:11px;color:var(--color-text-secondary)" id="ins-peak">—</div></div>
+                </div>
+                <div style="background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:0.7rem 0.9rem;display:flex;gap:10px;align-items:flex-start">
+                  <div style="width:28px;height:28px;border-radius:6px;background:#3a2810;display:flex;align-items:center;justify-content:center;flex-shrink:0"><span style="display:flex;align-items:center;justify-content:center"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;display:inline-block;vertical-align:middle" ><path d="M7 1v12"/><path d="M2 13h10"/><path d="M2 4l3 5H2zM9 4l3 5H9z"/></svg></span></div>
+                  <div><div style="font-size:11px;font-weight:600;color:var(--color-text-primary);margin-bottom:2px">Adjustment Ratio</div><div style="font-size:11px;color:var(--color-text-secondary)" id="ins-adj-ratio">—</div></div>
+                </div>
+                <div style="background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:0.7rem 0.9rem;display:flex;gap:10px;align-items:flex-start">
+                  <div style="width:28px;height:28px;border-radius:6px;background:#1e3a0f;display:flex;align-items:center;justify-content:center;flex-shrink:0"><span style="display:flex;align-items:center;justify-content:center"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;display:inline-block;vertical-align:middle" ><path d="M2 4h10M9 1l3 3-3 3"/><path d="M12 10H2M5 7l-3 3 3 3"/></svg></span></div>
+                  <div><div style="font-size:11px;font-weight:600;color:var(--color-text-primary);margin-bottom:2px">Internal Transfers</div><div style="font-size:11px;color:var(--color-text-secondary)" id="ins-transfer">—</div></div>
+                </div>
+                <div style="background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:0.7rem 0.9rem;display:flex;gap:10px;align-items:flex-start">
+                  <div style="width:28px;height:28px;border-radius:6px;background:#3d1515;display:flex;align-items:center;justify-content:center;flex-shrink:0"><span style="display:flex;align-items:center;justify-content:center"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;display:inline-block;vertical-align:middle" ><path d="M7 12V6"/><path d="M4 12V9"/><path d="M10 12V3"/><path d="M1 12v1h12v-1"/></svg></span></div>
+                  <div><div style="font-size:11px;font-weight:600;color:var(--color-text-primary);margin-bottom:2px">Trend Signal</div><div style="font-size:11px;color:var(--color-text-secondary)" id="ins-signal">—</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">Stock by category</div>
+              <div style="font-size:10px;color:#606060;opacity:0.7">By unit count</div>
+            </div>
+            <div class="card-body" style="display:flex;flex-direction:column;gap:12px">
+              <div style="position:relative;height:155px;display:flex;justify-content:center"><canvas id="catChart"></canvas></div>
+              <div id="cat-legend" style="display:flex;flex-direction:column;gap:6px"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bottom-row">
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">Recent operations</div>
+              <div style="font-size:11px;color:var(--color-text-secondary)" id="ops-count">—</div>
+            </div>
+            <div class="search-row">
+              <input class="search-in" id="ops-search" placeholder="Search ref, product…" oninput="filterOps()"/>
+              <button class="filter-chip on" id="sf-all" onclick="setOpFilter('all')">All</button>
+              <button class="filter-chip" id="sf-in" onclick="setOpFilter('in')">In</button>
+              <button class="filter-chip" id="sf-out" onclick="setOpFilter('out')">Out</button>
+            </div>
+            <div style="overflow-x:auto">
+              <table class="ops-table"><thead><tr><th>REF</th><th>PRODUCT</th><th>QTY</th><th>STATUS</th></tr></thead><tbody id="ops-body"></tbody></table>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><div class="card-title">Low stock alerts</div><div style="font-size:11px;color:#ff7070;font-weight:500" id="alert-count">—</div></div>
+            <div class="card-body" id="alerts-body"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><div class="card-title">Warehouse utilization</div><div style="font-size:10px;color:#606060;opacity:0.7">By capacity %</div></div>
+            <div class="card-body" id="wh-body"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><div class="card-title">Transfer schedule</div><div style="font-size:11px;color:var(--color-text-secondary)" id="transfer-count">—</div></div>
+            <div class="card-body" id="transfers-body"></div>
+          </div>
+        </div>
+      </div>
+      <!-- KPI Modal -->
+      <div class="modal-overlay" id="kpi-modal" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+          <div class="modal-header">
+            <div class="modal-title"><span class="kpi-dot" id="modal-dot" style="width:10px;height:10px"></span><span id="modal-title">Details</span></div>
+            <button class="modal-close" onclick="closeModal()">×</button>
+          </div>
+          <div class="modal-body" id="modal-body"></div>
+        </div>
+      </div>
+    </div><!-- /page-dashboard -->
+
+    <!-- ══════ PRODUCTS PAGE ══════ -->
+    <div id="page-products" class="page">
+      <div class="page-body">
+        <div class="stat-row">
+          <div class="stat-mini"><div class="stat-mini-label">Total Products</div><div class="stat-mini-val" id="ps-total">—</div><div class="stat-mini-sub">active SKUs</div></div>
+          <div class="stat-mini"><div class="stat-mini-label">Low Stock</div><div class="stat-mini-val" style="color:#f0b85c" id="ps-low">—</div><div class="stat-mini-sub">below reorder level</div></div>
+          <div class="stat-mini"><div class="stat-mini-label">Out of Stock</div><div class="stat-mini-val" style="color:#ff7070" id="ps-out">—</div><div class="stat-mini-sub">zero units</div></div>
+          <div class="stat-mini"><div class="stat-mini-label">Categories</div><div class="stat-mini-val" id="ps-cats">4</div><div class="stat-mini-sub">product groups</div></div>
+        </div>
+        <div class="tcard">
+          <div class="filter-row">
+            <input type="text" id="prod-search" placeholder="Search name or SKU…" oninput="renderProducts()"/>
+            <select id="prod-cat-f" onchange="renderProducts()"><option value="">All categories</option><option>Raw Materials</option><option>Finished Goods</option><option>Consumables</option><option>Spare Parts</option></select>
+            <select id="prod-wh-f" onchange="renderProducts()"><option value="">All warehouses</option><option value="main">Main Warehouse</option><option value="production">Production Floor</option><option value="cold">Cold Storage</option></select>
+            <select id="prod-st-f" onchange="renderProducts()"><option value="">All statuses</option><option value="normal">Normal</option><option value="low">Low stock</option><option value="out">Out of stock</option></select>
+          </div>
+          <div style="overflow-x:auto"><table class="dt"><thead><tr><th>SKU</th><th>Product Name</th><th>Category</th><th>UoM</th><th>Warehouse</th><th>Stock</th><th>Reorder</th><th>Status</th><th>Actions</th></tr></thead><tbody id="prod-tbody"></tbody></table></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════ RECEIPTS PAGE ══════ -->
+    <div id="page-receipts" class="page">
+      <div class="page-body">
+        <div class="stat-row">
+          <div class="stat-mini"><div class="stat-mini-label">Total</div><div class="stat-mini-val" id="rec-total">—</div></div>
+          <div class="stat-mini"><div class="stat-mini-label">Draft</div><div class="stat-mini-val" style="color:var(--color-text-secondary)" id="rec-draft">—</div></div>
+          <div class="stat-mini"><div class="stat-mini-label">Waiting / Ready</div><div class="stat-mini-val" style="color:#f0b85c" id="rec-pending">—</div></div>
+          <div class="stat-mini"><div class="stat-mini-label">Validated</div><div class="stat-mini-val" style="color:#1D9E75" id="rec-done">—</div></div>
+        </div>
+        <div class="tcard">
+          <div class="filter-row">
+            <input type="text" id="rec-search" placeholder="Search reference or supplier…" oninput="renderReceipts()"/>
+            <select id="rec-st-f" onchange="renderReceipts()"><option value="">All statuses</option><option>Draft</option><option>Waiting</option><option>Ready</option><option>Done</option><option>Cancelled</option></select>
+          </div>
+          <div style="overflow-x:auto"><table class="dt"><thead><tr><th>Reference</th><th>Supplier</th><th>Date</th><th>Lines</th><th>Status</th><th>Actions</th></tr></thead><tbody id="rec-tbody"></tbody></table></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════ DELIVERIES PAGE ══════ -->
+    <div id="page-deliveries" class="page">
+      <div class="page-body">
+        <div class="stat-row">
+          <div class="stat-mini"><div class="stat-mini-label">Total</div><div class="stat-mini-val" id="del-total">—</div></div>
+          <div class="stat-mini"><div class="stat-mini-label">Draft</div><div class="stat-mini-val" style="color:var(--color-text-secondary)" id="del-draft">—</div></div>
+          <div class="stat-mini"><div class="stat-mini-label">Picking / Ready</div><div class="stat-mini-val" style="color:#f0b85c" id="del-pending">—</div></div>
+          <div class="stat-mini"><div class="stat-mini-label">Shipped</div><div class="stat-mini-val" style="color:#1D9E75" id="del-done">—</div></div>
+        </div>
+        <div class="tcard">
+          <div class="filter-row">
+            <input type="text" id="del-search" placeholder="Search reference or customer…" oninput="renderDeliveries()"/>
+            <select id="del-st-f" onchange="renderDeliveries()"><option value="">All statuses</option><option>Draft</option><option>Waiting</option><option>Ready</option><option>Done</option><option>Cancelled</option></select>
+          </div>
+          <div style="overflow-x:auto"><table class="dt"><thead><tr><th>Reference</th><th>Customer</th><th>Date</th><th>Lines</th><th>Status</th><th>Actions</th></tr></thead><tbody id="del-tbody"></tbody></table></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════ ADJUSTMENTS PAGE ══════ -->
+    <div id="page-adjustments" class="page">
+      <div class="page-body">
+        <div class="stat-row">
+          <div class="stat-mini"><div class="stat-mini-label">Total</div><div class="stat-mini-val" id="adj-total">—</div></div>
+          <div class="stat-mini"><div class="stat-mini-label">Draft</div><div class="stat-mini-val" style="color:var(--color-text-secondary)" id="adj-draft">—</div></div>
+          <div class="stat-mini"><div class="stat-mini-label">Validated</div><div class="stat-mini-val" style="color:#1D9E75" id="adj-done">—</div></div>
+          <div class="stat-mini"><div class="stat-mini-label">Units Corrected</div><div class="stat-mini-val" style="color:#378ADD" id="adj-units">—</div></div>
+        </div>
+        <div class="tcard">
+          <div class="filter-row">
+            <input type="text" id="adj-search" placeholder="Search reference or product…" oninput="renderAdjustments()"/>
+            <select id="adj-st-f" onchange="renderAdjustments()"><option value="">All statuses</option><option>Draft</option><option>Done</option><option>Cancelled</option></select>
+            <select id="adj-wh-f" onchange="renderAdjustments()"><option value="">All warehouses</option><option value="main">Main</option><option value="production">Production</option><option value="cold">Cold</option></select>
+          </div>
+          <div style="overflow-x:auto"><table class="dt"><thead><tr><th>Reference</th><th>Date</th><th>Warehouse</th><th>Products</th><th>Net Qty Change</th><th>Status</th><th>Actions</th></tr></thead><tbody id="adj-tbody"></tbody></table></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════ MOVE HISTORY PAGE ══════ -->
+    <div id="page-history" class="page">
+      <div class="page-body">
+        <div class="tcard">
+          <div class="filter-row">
+            <input type="text" id="hist-search" placeholder="Search ref, product, warehouse…" oninput="renderHistory()"/>
+            <select id="hist-type-f" onchange="renderHistory()"><option value="">All types</option><option value="IN">IN (Receipt)</option><option value="OUT">OUT (Delivery)</option><option value="ADJ">ADJ (Adjustment)</option><option value="TRF">TRF (Transfer)</option></select>
+            <select id="hist-wh-f" onchange="renderHistory()"><option value="">All warehouses</option><option value="main">Main</option><option value="production">Production</option><option value="cold">Cold</option></select>
+          </div>
+          <div style="overflow-x:auto"><table class="dt"><thead><tr><th>Date / Time</th><th>Type</th><th>Reference</th><th>Product</th><th>From</th><th>To</th><th>Qty</th><th>Note</th></tr></thead><tbody id="hist-tbody"></tbody></table></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════ WAREHOUSES PAGE ══════ -->
+    <div id="page-warehouses" class="page">
+      <div class="page-body">
+        <div class="wh-grid" id="wh-cards-grid"></div>
+        <div class="tcard">
+          <div class="tcard-head"><span class="tcard-title">Warehouse Details</span></div>
+          <div style="overflow-x:auto"><table class="dt"><thead><tr><th>Code</th><th>Name</th><th>Location</th><th>Capacity</th><th>Used</th><th>Products</th><th>Actions</th></tr></thead><tbody id="wh-tbl-body"></tbody></table></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════ PROFILE PAGE ══════ -->
+    <div id="page-profile" class="page">
+      <div class="page-body">
+        <div class="profile-grid">
+          <div class="profile-card">
+            <div class="profile-avatar-big" id="profile-av">A</div>
+            <div style="font-size:18px;font-weight:700;color:var(--color-text-primary);margin-bottom:4px" id="profile-nm">User</div>
+            <div style="font-size:12px;color:var(--color-text-secondary);margin-bottom:10px" id="profile-em">—</div>
+            <span class="user-role-badge" id="profile-role-badge">Manager</span>
+            <div class="profile-stat-grid">
+              <div class="profile-stat"><div class="profile-stat-n" id="pst-prod">—</div><div class="profile-stat-l">Products</div></div>
+              <div class="profile-stat"><div class="profile-stat-n" id="pst-rec">—</div><div class="profile-stat-l">Receipts</div></div>
+              <div class="profile-stat"><div class="profile-stat-n" id="pst-del">—</div><div class="profile-stat-l">Deliveries</div></div>
+              <div class="profile-stat"><div class="profile-stat-n" id="pst-wh">—</div><div class="profile-stat-l">Warehouses</div></div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:1rem">
+            <div class="tcard">
+              <div class="tcard-head"><span class="tcard-title">Account Details</span></div>
+              <div style="padding:1.2rem;display:flex;flex-direction:column;gap:0.85rem">
+                <div class="f-group"><label class="f-label">Full Name</label><input class="f-input" id="pe-name" placeholder="Your name"/></div>
+                <div class="f-group"><label class="f-label">Email</label><input class="f-input" id="pe-email" type="email"/></div>
+                <div class="f-group"><label class="f-label">Role</label><input class="f-input" id="pe-role" readonly style="opacity:0.6;cursor:not-allowed"/></div>
+                <button class="auth-btn-primary" style="max-width:160px" onclick="saveProfile()">Save changes</button>
+              </div>
+            </div>
+            <div class="tcard">
+              <div class="tcard-head"><span class="tcard-title">Change Password</span></div>
+              <div style="padding:1.2rem;display:flex;flex-direction:column;gap:0.85rem">
+                <div class="f-group"><label class="f-label">Current Password</label><input class="f-input" type="password" id="pc-cur" placeholder="••••••••"/></div>
+                <div class="f-row">
+                  <div class="f-group"><label class="f-label">New Password</label><input class="f-input" type="password" id="pc-new" placeholder="Min 8 chars"/></div>
+                  <div class="f-group"><label class="f-label">Confirm</label><input class="f-input" type="password" id="pc-cfm" placeholder="Repeat"/></div>
+                </div>
+                <button class="auth-btn-primary" style="max-width:160px" onclick="changePassword()">Update password</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div><!-- /main-area -->
+</div><!-- /app-layout -->
+
+<!-- Toast -->
+<div class="toast" id="toast-el"></div>
+
+<!-- ── PRODUCT MODAL ── -->
+<div class="fm-overlay" id="fm-product">
+  <div class="fm-box">
+    <div class="fm-head"><span class="fm-title" id="fm-prod-title">Add Product</span><button class="fm-close" onclick="closeFm('fm-product')">×</button></div>
+    <div class="fm-body">
+      <input type="hidden" id="fm-prod-id"/>
+      <div class="f-row">
+        <div class="f-group"><label class="f-label">Product Name *</label><input class="f-input" id="fm-pn" placeholder="e.g. Steel Rods"/></div>
+        <div class="f-group"><label class="f-label">SKU / Code *</label><input class="f-input" id="fm-ps" placeholder="e.g. STL-001"/></div>
+      </div>
+      <div class="f-row">
+        <div class="f-group"><label class="f-label">Category</label>
+          <select class="f-select" id="fm-pc"><option>Raw Materials</option><option>Finished Goods</option><option>Consumables</option><option>Spare Parts</option></select>
+        </div>
+        <div class="f-group"><label class="f-label">Unit of Measure</label>
+          <select class="f-select" id="fm-pu"><option>kg</option><option>m</option><option>units</option><option>liters</option><option>packs</option><option>tubes</option><option>boxes</option><option>rolls</option></select>
+        </div>
+      </div>
+      <div class="f-row">
+        <div class="f-group"><label class="f-label">Warehouse</label>
+          <select class="f-select" id="fm-pw"><option value="main">Main Warehouse</option><option value="production">Production Floor</option><option value="cold">Cold Storage</option></select>
+        </div>
+        <div class="f-group"><label class="f-label">Initial Stock</label><input class="f-input" id="fm-pq" type="number" min="0" placeholder="0"/></div>
+      </div>
+      <div class="f-row">
+        <div class="f-group"><label class="f-label">Reorder Level</label><input class="f-input" id="fm-pr" type="number" min="0" placeholder="20"/><span class="f-hint">Alert below this</span></div>
+        <div class="f-group"><label class="f-label">Reorder Qty</label><input class="f-input" id="fm-prq" type="number" min="0" placeholder="50"/></div>
+      </div>
+    </div>
+    <div class="fm-foot">
+      <button class="dt-btn" onclick="closeFm('fm-product')">Cancel</button>
+      <button class="dt-btn primary" onclick="saveProduct()">Save Product</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── RECEIPT MODAL ── -->
+<div class="fm-overlay" id="fm-receipt">
+  <div class="fm-box wide">
+    <div class="fm-head"><span class="fm-title" id="fm-rec-title">New Receipt</span><button class="fm-close" onclick="closeFm('fm-receipt')">×</button></div>
+    <div class="fm-body">
+      <input type="hidden" id="fm-rec-id"/>
+      <div class="f-row">
+        <div class="f-group"><label class="f-label">Supplier *</label><input class="f-input" id="fm-rs" placeholder="Supplier name"/></div>
+        <div class="f-group"><label class="f-label">Expected Date</label><input class="f-input" id="fm-rd" type="date"/></div>
+      </div>
+      <div class="f-group"><label class="f-label">Product Lines</label>
+        <div style="display:grid;grid-template-columns:1fr 80px 80px 28px;gap:8px;margin-bottom:4px">
+          <span class="f-label" style="font-size:11px">Product</span><span class="f-label" style="font-size:11px">Qty</span><span class="f-label" style="font-size:11px">UoM</span><span></span>
+        </div>
+        <div id="rec-lines"></div>
+        <button class="add-line-btn" onclick="addLine('rec-lines')">+ Add product line</button>
+      </div>
+      <div class="f-group"><label class="f-label">Note</label><textarea class="f-textarea" id="fm-rn" placeholder="Optional…"></textarea></div>
+    </div>
+    <div class="fm-foot">
+      <button class="dt-btn" onclick="closeFm('fm-receipt')">Cancel</button>
+      <button class="dt-btn" onclick="saveReceipt('Draft')">Save Draft</button>
+      <button class="dt-btn primary" onclick="saveReceipt('Waiting')">Submit</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── DELIVERY MODAL ── -->
+<div class="fm-overlay" id="fm-delivery">
+  <div class="fm-box wide">
+    <div class="fm-head"><span class="fm-title" id="fm-del-title">New Delivery Order</span><button class="fm-close" onclick="closeFm('fm-delivery')">×</button></div>
+    <div class="fm-body">
+      <input type="hidden" id="fm-del-id"/>
+      <div class="f-row">
+        <div class="f-group"><label class="f-label">Customer *</label><input class="f-input" id="fm-dc" placeholder="Customer name"/></div>
+        <div class="f-group"><label class="f-label">Delivery Date</label><input class="f-input" id="fm-dd" type="date"/></div>
+      </div>
+      <div class="f-group"><label class="f-label">Product Lines</label>
+        <div style="display:grid;grid-template-columns:1fr 80px 80px 28px;gap:8px;margin-bottom:4px">
+          <span class="f-label" style="font-size:11px">Product</span><span class="f-label" style="font-size:11px">Qty</span><span class="f-label" style="font-size:11px">UoM</span><span></span>
+        </div>
+        <div id="del-lines"></div>
+        <button class="add-line-btn" onclick="addLine('del-lines')">+ Add product line</button>
+      </div>
+      <div class="f-group"><label class="f-label">Note</label><textarea class="f-textarea" id="fm-dn" placeholder="Optional…"></textarea></div>
+    </div>
+    <div class="fm-foot">
+      <button class="dt-btn" onclick="closeFm('fm-delivery')">Cancel</button>
+      <button class="dt-btn" onclick="saveDelivery('Draft')">Save Draft</button>
+      <button class="dt-btn primary" onclick="saveDelivery('Waiting')">Submit</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── ADJUSTMENT MODAL ── -->
+<div class="fm-overlay" id="fm-adjustment">
+  <div class="fm-box wide">
+    <div class="fm-head"><span class="fm-title">New Stock Adjustment</span><button class="fm-close" onclick="closeFm('fm-adjustment')">×</button></div>
+    <div class="fm-body">
+      <input type="hidden" id="fm-adj-id"/>
+      <div class="f-row">
+        <div class="f-group"><label class="f-label">Warehouse *</label>
+          <select class="f-select" id="fm-aw"><option value="main">Main Warehouse</option><option value="production">Production Floor</option><option value="cold">Cold Storage</option></select>
+        </div>
+        <div class="f-group"><label class="f-label">Date</label><input class="f-input" id="fm-ad" type="date"/></div>
+      </div>
+      <div class="f-group"><label class="f-label">Products — enter physically counted quantity</label>
+        <div style="display:grid;grid-template-columns:1fr 90px 90px 90px 28px;gap:8px;margin-bottom:4px">
+          <span class="f-label" style="font-size:11px">Product</span><span class="f-label" style="font-size:11px">System</span><span class="f-label" style="font-size:11px">Counted</span><span class="f-label" style="font-size:11px">Diff</span><span></span>
+        </div>
+        <div id="adj-lines"></div>
+        <button class="add-line-btn" onclick="addAdjLine()">+ Add product</button>
+      </div>
+      <div class="f-group"><label class="f-label">Reason / Note</label><textarea class="f-textarea" id="fm-an" placeholder="e.g. Physical count, damaged goods…"></textarea></div>
+    </div>
+    <div class="fm-foot">
+      <button class="dt-btn" onclick="closeFm('fm-adjustment')">Cancel</button>
+      <button class="dt-btn" onclick="saveAdjustment('Draft')">Save Draft</button>
+      <button class="dt-btn primary" onclick="saveAdjustment('Done')">Validate & Apply</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── WAREHOUSE MODAL ── -->
+<div class="fm-overlay" id="fm-warehouse">
+  <div class="fm-box">
+    <div class="fm-head"><span class="fm-title" id="fm-wh-title">Add Warehouse</span><button class="fm-close" onclick="closeFm('fm-warehouse')">×</button></div>
+    <div class="fm-body">
+      <input type="hidden" id="fm-wh-id"/>
+      <div class="f-row">
+        <div class="f-group"><label class="f-label">Name *</label><input class="f-input" id="fm-wn" placeholder="e.g. Cold Storage"/></div>
+        <div class="f-group"><label class="f-label">Code</label><input class="f-input" id="fm-wc" placeholder="e.g. C" maxlength="2"/></div>
+      </div>
+      <div class="f-group"><label class="f-label">Location</label><input class="f-input" id="fm-wl" placeholder="Building, floor…"/></div>
+      <div class="f-row">
+        <div class="f-group"><label class="f-label">Capacity (units)</label><input class="f-input" id="fm-wcap" type="number" min="1" placeholder="500"/></div>
+        <div class="f-group"><label class="f-label">Color</label>
+          <select class="f-select" id="fm-wcol"><option value="#378ADD">Blue</option><option value="#1D9E75">Green</option><option value="#BA7517">Orange</option><option value="#6158AB">Purple</option><option value="#A32D2D">Red</option></select>
+        </div>
+      </div>
+    </div>
+    <div class="fm-foot">
+      <button class="dt-btn" onclick="closeFm('fm-warehouse')">Cancel</button>
+      <button class="dt-btn primary" onclick="saveWarehouse()">Save Warehouse</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── IMPORT MODAL ── -->
+<div class="fm-overlay" id="fm-import">
+  <div class="fm-box" style="max-width:780px;max-height:92vh">
+    <div class="fm-head">
+      <span class="fm-title" id="fm-import-title"><span style="display:inline-flex;align-items:center;gap:6px"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;display:inline-block;vertical-align:middle" ><path d="M7 10V3M4 6l3-3 3 3"/><path d="M1 11v1a1 1 0 001 1h10a1 1 0 001-1v-1"/></svg> Import Data</span>
+      <button class="fm-close" onclick="closeImport()">×</button>
+    </div>
+    <div class="fm-body" style="padding:0">
+
+      <!-- STEP 1: Choose type + upload -->
+      <div id="imp-step1" style="padding:1.5rem">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:1.25rem">
+          <div class="imp-step active" id="imp-step-dot1">1</div>
+          <div class="imp-step-line"></div>
+          <div class="imp-step" id="imp-step-dot2">2</div>
+          <div class="imp-step-line"></div>
+          <div class="imp-step" id="imp-step-dot3">3</div>
+          <span style="font-size:12px;color:var(--color-text-tertiary);margin-left:8px">Upload → Map columns → Import</span>
+        </div>
+
+        <!-- Type selector -->
+        <div style="margin-bottom:1.25rem">
+          <div class="f-label" style="margin-bottom:8px">What are you importing?</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="imp-type-btn active" data-type="products" onclick="selectImportType('products')">Products</button>
+            <button class="imp-type-btn" data-type="receipts" onclick="selectImportType('receipts')">Receipts</button>
+            <button class="imp-type-btn" data-type="deliveries" onclick="selectImportType('deliveries')">Deliveries</button>
+          </div>
+        </div>
+
+        <!-- Template download -->
+        <div style="background:var(--color-background-secondary);border:1px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:1rem;margin-bottom:1.25rem">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
+            <div>
+              <div style="font-size:13px;font-weight:600;color:var(--color-text-primary);margin-bottom:2px">Download Template</div>
+              <div style="font-size:11px;color:var(--color-text-secondary)" id="imp-template-desc">Download a sample CSV with the correct column headers for Products</div>
+            </div>
+            <button class="dt-btn primary" onclick="downloadTemplate()"><span style="display:inline-flex;align-items:center;gap:5px"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;display:inline-block;vertical-align:middle" ><path d="M7 4v7M4 8l3 3 3-3"/><path d="M1 11v1a1 1 0 001 1h10a1 1 0 001-1v-1"/></svg> Download CSV Template</span></button>
+          </div>
+          <div style="margin-top:10px;padding:8px;background:var(--color-background-primary);border-radius:5px;border:1px solid var(--color-border-tertiary)">
+            <div style="font-size:10px;font-weight:600;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px">Required columns</div>
+            <div style="font-size:11px;font-family:var(--font-mono);color:#6bb3ff" id="imp-cols-preview">name, sku, category, uom, warehouse, stock, reorder_level, reorder_qty</div>
+          </div>
+        </div>
+
+        <!-- File drop zone -->
+        <div id="imp-dropzone" class="imp-dropzone" onclick="document.getElementById('imp-file-input').click()" ondragover="impDragOver(event)" ondragleave="impDragLeave(event)" ondrop="impDrop(event)">
+          <input type="file" id="imp-file-input" accept=".csv,.xlsx,.xls,.tsv" style="display:none" onchange="impFileSelected(this)"/>
+          <div id="imp-drop-inner">
+            <div style="margin-bottom:8px;color:var(--color-text-tertiary)"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;display:inline-block;vertical-align:middle" ><path d="M1 12V4h4l2 2h6v6H1z"/></svg></div>
+            <div style="font-size:14px;font-weight:600;color:var(--color-text-primary);margin-bottom:4px">Drop your file here</div>
+            <div style="font-size:12px;color:var(--color-text-secondary)">or click to browse — CSV, Excel (.xlsx), TSV supported</div>
+          </div>
+        </div>
+        <div id="imp-file-info" style="display:none;margin-top:10px;padding:10px;background:rgba(55,138,221,0.08);border:1px solid rgba(55,138,221,0.25);border-radius:6px;display:flex;align-items:center;gap:10px">
+          <span><svg width="18" height="18" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 1H3a1 1 0 00-1 1v10a1 1 0 001 1h8a1 1 0 001-1V5L9 1z"/><path d="M9 1v4h4"/></svg></span>
+          <div style="flex:1">
+            <div style="font-size:13px;font-weight:500;color:var(--color-text-primary)" id="imp-fname">file.csv</div>
+            <div style="font-size:11px;color:var(--color-text-secondary)" id="imp-fmeta">—</div>
+          </div>
+          <button class="dt-btn" onclick="clearImportFile()">✕ Remove</button>
+        </div>
+      </div>
+
+      <!-- STEP 2: Column mapping -->
+      <div id="imp-step2" style="display:none;padding:1.5rem">
+        <div style="font-size:14px;font-weight:600;color:var(--color-text-primary);margin-bottom:4px">Map your columns</div>
+        <div style="font-size:12px;color:var(--color-text-secondary);margin-bottom:1rem">Match your file's columns to the app fields. Unmatched fields will be skipped or use defaults.</div>
+        <div id="imp-mapping-grid" style="display:grid;grid-template-columns:1fr 32px 1fr;gap:8px;align-items:center"></div>
+        <div style="margin-top:1rem;padding:10px;background:var(--color-background-secondary);border-radius:6px;font-size:11px;color:var(--color-text-secondary)">
+          <strong style="color:var(--color-text-primary)" id="imp-preview-count">0 rows</strong> detected in your file
+        </div>
+      </div>
+
+      <!-- STEP 3: Preview + confirm -->
+      <div id="imp-step3" style="display:none">
+        <div style="padding:1rem 1.5rem;border-bottom:1px solid var(--color-border-tertiary);display:flex;align-items:center;justify-content:space-between">
+          <div>
+            <div style="font-size:14px;font-weight:600;color:var(--color-text-primary)">Preview Import</div>
+            <div style="font-size:12px;color:var(--color-text-secondary)" id="imp-preview-msg">Showing first 10 rows</div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <span style="font-size:12px;color:#1D9E75;font-weight:500" id="imp-valid-count">— valid</span>
+            <span style="font-size:12px;color:#ff7070;font-weight:500" id="imp-error-count"></span>
+          </div>
+        </div>
+        <div style="overflow-x:auto;max-height:340px;overflow-y:auto">
+          <table class="dt" id="imp-preview-table">
+            <thead id="imp-preview-thead"></thead>
+            <tbody id="imp-preview-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div><!-- /fm-body -->
+
+    <div class="fm-foot" style="justify-content:space-between">
+      <div style="display:flex;gap:8px">
+        <button class="dt-btn" onclick="closeImport()">Cancel</button>
+        <button class="dt-btn" id="imp-back-btn" style="display:none" onclick="impBack()">← Back</button>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="dt-btn primary" id="imp-next-btn" onclick="impNext()" disabled>Next →</button>
+        <button class="dt-btn primary" id="imp-confirm-btn" style="display:none;background:#1D9E75;border-color:#1D9E75" onclick="impConfirm()">✓ Import All</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /#app-shell -->
+
+<!-- ── LOGIN SUCCESS OVERLAY ── -->
+<div id="login-success-overlay" style="display:none;position:fixed;inset:0;z-index:9999;background:var(--color-background-tertiary);flex-direction:column;align-items:center;justify-content:center">
+  <!-- Spinner ring + avatar -->
+  <div style="position:relative;margin-bottom:2rem">
+    <div id="lso-ring" style="width:84px;height:84px;border-radius:50%;border:2.5px solid var(--color-border-secondary);position:absolute;inset:0;animation:lso-spin 1.1s linear infinite;border-top-color:#378ADD;border-right-color:#1D9E75"></div>
+    <div style="width:84px;height:84px;border-radius:50%;background:var(--color-background-secondary);border:1px solid var(--color-border-secondary);display:flex;align-items:center;justify-content:center">
+      <div id="lso-initials" style="font-size:24px;font-weight:700;background:linear-gradient(135deg,#378ADD,#1D9E75);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">CI</div>
+    </div>
+    <div id="lso-check" style="position:absolute;bottom:-4px;right:-4px;width:28px;height:28px;border-radius:50%;background:#1D9E75;border:2.5px solid var(--color-background-tertiary);display:flex;align-items:center;justify-content:center;transform:scale(0);transition:transform .35s cubic-bezier(.175,.885,.32,1.275)">
+      <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2.5 6.5L5 9L10.5 4" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+  </div>
+  <!-- Text -->
+  <div id="lso-name" style="font-size:22px;font-weight:700;color:var(--color-text-primary);letter-spacing:-0.5px;margin-bottom:6px;opacity:0;transform:translateY(12px);transition:opacity .4s ease .15s,transform .4s ease .15s">Welcome back!</div>
+  <div id="lso-msg" style="font-size:13px;color:var(--color-text-secondary);opacity:0;transform:translateY(8px);transition:opacity .4s ease .25s,transform .4s ease .25s">Loading your workspace…</div>
+  <!-- Progress bar -->
+  <div style="width:200px;height:3px;background:var(--color-border-secondary);border-radius:2px;overflow:hidden;margin-top:2rem;opacity:0;transition:opacity .3s ease .2s" id="lso-bar-wrap">
+    <div id="lso-bar" style="height:100%;width:0%;background:linear-gradient(90deg,#378ADD,#1D9E75);border-radius:2px;transition:width 1.5s cubic-bezier(.4,0,.2,1)"></div>
+  </div>
+  <!-- Brand watermark -->
+  <div style="position:absolute;bottom:1.75rem;display:flex;align-items:center;gap:7px;opacity:0.35">
+    <svg width="14" height="14" viewBox="0 0 28 28" fill="none"><rect x="2" y="2" width="10" height="10" rx="2" fill="#378ADD"/><rect x="16" y="2" width="10" height="10" rx="2" fill="#1D9E75" opacity=".8"/><rect x="2" y="16" width="10" height="10" rx="2" fill="#1D9E75" opacity=".6"/><rect x="16" y="16" width="10" height="10" rx="2" fill="#378ADD" opacity=".5"/></svg>
+    <span style="font-size:11px;font-weight:600;color:var(--color-text-tertiary);letter-spacing:.04em">ManageIt</span>
+  </div>
+</div>
+
+
+  <!-- JavaScript modules (load order matters) -->
+  <script src="db.js"></script>
+  <script src="helpers.js"></script>
+  <script src="shared.js"></script>
+  <script src="theme.js"></script>
+  <script src="navigation.js"></script>
+  <script src="dashboard.js"></script>
+  <script src="charts.js"></script>
+  <script src="products.js"></script>
+  <script src="receipts.js"></script>
+  <script src="deliveries.js"></script>
+  <script src="adjustments.js"></script>
+  <script src="history.js"></script>
+  <script src="warehouses.js"></script>
+  <script src="profile.js"></script>
+  <script src="auth.js"></script>
+  <script src="export.js"></script>
+  <script src="import.js"></script>
+</body>
+</html>
